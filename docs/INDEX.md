@@ -23,5 +23,5 @@ Every page carries `as_of`, `expires` and `status`: a page past `expires` is sta
 | [MONOTRIBUTO_SELF_AUDIT.md](MONOTRIBUTO_SELF_AUDIT.md) | Self-audit of a monotributo standing in one evening (read-only) | person | monotributo, arca, category, recategorisation, current-account, convenio-multilateral, accountant-handover | draft | 2026-11-02 | 2027-02-02 |
 | [PORTALS.md](PORTALS.md) | Portal map: where things are done online, and what can be automated (general) | helper | portals, apis, indices | draft | 2026-10-20 | 2027-04-18 |
 | [PRIOR_ART.md](PRIOR_ART.md) | Prior art: are we reinventing the wheel? (general) | helper | prior-art, research | draft | 2026-10-20 | 2027-04-18 |
-| [QUICK_INCOME_PLAYBOOK.md](QUICK_INCOME_PLAYBOOK.md) | Quick-entry income and the hand-off to the job search (general) | person | income, gig-work, licences | draft | 2026-10-20 | 2027-04-18 |
+| [QUICK_INCOME_PLAYBOOK.md](QUICK_INCOME_PLAYBOOK.md) | Quick-entry income and the hand-off to the job search (general) | person | income, gig-work, licences, idle-compute | draft | 2026-11-26 | 2027-04-18 |
 | [STANDARDS.md](STANDARDS.md) | Repo standards: one format for playbooks, records and tools (general) | helper | standards, format, checks | draft | 2026-10-20 | 2027-04-18 |

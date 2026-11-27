@@ -19,7 +19,7 @@ The router also exists in bridgeai (`aibridge/router.py`, the live one). This co
 ## Where to start
 
 - **`docs/INDEX.md`**: every playbook with topic, status and expiry date (generated from each page's front-matter). A page past its `expires` date is stale and must be re-checked before it is quoted.
-- Good first reads: `docs/MONOTRIBUTO_DIY.md` and `docs/ARCA_RULES_MAP.md` (small-taxpayer regime: duties, recategorisation, fines), `docs/CASH_CRUNCH_PLAYBOOK.md`, `docs/GROCERY_PLANNER.md`.
+- Good first reads: `docs/MONOTRIBUTO_DIY.md` and `docs/ARCA_RULES_MAP.md` (small-taxpayer regime: duties, recategorisation, fines), `docs/CASH_CRUNCH_PLAYBOOK.md`, `docs/GROCERY_PLANNER.md`, `docs/UTILITIES_AR.md` (electricity, gas, water and telecom: how bills are built, subsidies, cuts, switching), `docs/BILL_HELP_LOW_VISION.md` (helping a person with low vision read and pay a bill).
 - `docs/STANDARDS.md`: the one format every page follows (sources, dates, what is not verified).
 
 ## What is here
@@ -28,6 +28,7 @@ The router also exists in bridgeai (`aibridge/router.py`, the live one). This co
 |---|---|
 | `docs/` | the playbooks. Argentina-specific, English text, official links first |
 | `tools/arca/` | offline helpers for a monotributista: category calculator from an invoice export, due-date calendar, self-tests (synthetic data) |
+| `tools/energy/` | is my electricity or gas use normal? Estimate from a list of appliances, analyse daily meter readings, flag an abnormal bill or a possible leak (see its README) |
 | `tools/sepa_*.py` | read the official daily supermarket-price file into a small local database; the data itself is never committed |
 | `tools/check_docs.py` | checks every playbook's front-matter, dates and sources; regenerates `docs/INDEX.md` |
 | `tools/privacy_scan.sh` | blocks secrets, personal strings and anything under `private/` or `presets/` from being committed (runs as a git hook) |
@@ -42,6 +43,7 @@ The cost ladder behind the AI side (home model, idle sleep, free tiers with cons
 ```
 python3 tools/check_docs.py
 python3 tools/arca/test_arca.py
+python3 tools/energy/test_energy.py
 python3 router/router_selftest.py
 ROUTER_DIR=router python3 router/router_smoke.py
 ```

@@ -1,0 +1,40 @@
+# tools/energy: is my electricity or gas use normal?
+
+Offline, stdlib-only helpers that turn what a person says ("6 led 9w 5h", "heladera", "calefon", "piloto") and what their meter shows into numbers, so an assistant can tell whether a bill is normal, where the energy goes and whether something looks like a fault or a leak. A model only phrases the answer; the numbers come from here.
+
+## Files
+
+| file | what |
+|---|---|
+| `estimate.py` | monthly kWh (electricity) or m3 (natural gas, `--gas`) from a free-text list of appliances; compares with the bill and flags a gap over 30% (gas: safety steps first) |
+| `meter_log.py` | rates per interval from a CSV of meter readings (`time,reading,tag`): pilot-only nights, leak tests, one shower, daily readings |
+| `appliances.csv` | typical ratings with their source per row (Argentina: ENRE/ENReGE appliance table; gas from a 2018 UNSAM study and ENARGAS's estimator; 9,300 kcal/m3 billing conversion). Hours per day are our defaults and are overridden by what the person says |
+| `test_energy.py` | self-test with synthetic data |
+
+## Use
+
+```
+python3 tools/energy/estimate.py list.txt --bill 320 --days 30 --price 150
+python3 tools/energy/estimate.py --gas list.txt --bill 45 --estimated-bill
+python3 tools/energy/estimate.py --list [--gas]
+python3 tools/energy/meter_log.py log.csv --unit kWh
+python3 tools/energy/test_energy.py
+```
+
+Line syntax (Spanish or English): an optional count, a name from `appliances.csv` (or any name plus a rating), then any of `9w`, `1,5kw`, `3000kcal`, `0.3m3/h`, `5h`, `30min`, `420kwh/year` (an energy label). Unknown names need a rating and hours.
+
+## Method (how a person diagnoses a home with these)
+
+1. **List what runs.** The estimate shows the big items and the gap to the bill. In Argentina's Edenor tariff the band jumps at 400 kWh a month (`docs/UTILITIES_AR.md` s.2), so the tool warns near it.
+2. **Read the meters at fixed times.** Electricity and gas at the same hour every day (midnight works), with a note of what was used that day. Disc meters advance in whole kWh, so one day is the shortest useful interval; a gas meter with one red drum reads tenths of m3, so a pilot-only reading needs about a day.
+3. **Isolate.** A night with only the always-on loads gives the base load; a day out with only the gas pilot lit gives the pilot's rate; everything off must leave the meter still (leak test).
+4. **Change one thing per week** and keep the weekly log, so each saving is measured, not guessed.
+5. **Several homes on one property:** first find which meter is yours (the number on the bill, or switch on a kettle and see which meter speeds up).
+
+## Privacy
+
+A person's appliance list and meter log are personal: keep them under `private/` (git-ignored), never in this folder.
+
+## Other countries
+
+The code is country-neutral; `appliances.csv` and the band warning are Argentine. For another country add rows with that country's official source (or a second CSV) and pass the local band limit with `--band-limit` (0 disables it).

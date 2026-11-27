@@ -19,7 +19,7 @@ The router also exists in bridgeai (`aibridge/router.py`, the live one). This co
 ## Where to start
 
 - **`docs/INDEX.md`**: every playbook with topic, status and expiry date (generated from each page's front-matter). A page past its `expires` date is stale and must be re-checked before it is quoted.
-- Good first reads: `docs/MONOTRIBUTO_DIY.md` and `docs/ARCA_RULES_MAP.md` (small-taxpayer regime: duties, recategorisation, fines), `docs/CASH_CRUNCH_PLAYBOOK.md`, `docs/GROCERY_PLANNER.md`, `docs/UTILITIES_AR.md` (electricity, gas, water and telecom: how bills are built, subsidies, cuts, switching), `docs/BILL_HELP_LOW_VISION.md` (helping a person with low vision read and pay a bill).
+- Good first reads: `docs/MONOTRIBUTO_DIY.md` and `docs/ARCA_RULES_MAP.md` (small-taxpayer regime: duties, recategorisation, fines), `docs/CASH_CRUNCH_PLAYBOOK.md`, `docs/GROCERY_PLANNER.md`, `docs/UTILITIES_AR.md` (electricity, gas, water and telecom: how bills are built, subsidies, cuts, switching), `docs/BILL_HELP_LOW_VISION.md` (helping a person with low vision read and pay a bill), `docs/MI_ARGENTINA.md` (the citizen app: what it gives, what personal data it asks, and how to get the same with less).
 - `docs/STANDARDS.md`: the one format every page follows (sources, dates, what is not verified).
 
 ## What is here

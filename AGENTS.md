@@ -13,7 +13,7 @@ This repository is a toolkit and a library of personal-finance playbooks, Argent
 
 - `router/router.py` (+ `router_selftest.py`, `router_smoke.py`): OpenAI-compatible proxy; the home model answers first, the cloud only on explicit consent, images included.
 - `providers.py`: providers, keys and the preference order (free tiers first).
-- `tools/`: `privacy_scan.sh` (+ `private_pattern.sh`), `check_docs.py`, `sepa_probe.py` and `sepa_ingest.py` (official daily supermarket-price data into a small local SQLite; the data itself is never committed), `arca/` (monotributo category calculator, due-date calendar, self-tests), `energy/` (electricity and gas use estimator from a list of appliances, and a meter-reading log analyser; flag abnormal bills).
+- `tools/`: `buscar.py` (the one or two guide sections that answer a question, instead of a whole page; `test_buscar.py`), `privacy_scan.sh` (+ `private_pattern.sh`), `check_docs.py`, `sepa_probe.py` and `sepa_ingest.py` (official daily supermarket-price data into a small local SQLite; the data itself is never committed), `arca/` (monotributo category calculator, due-date calendar, self-tests), `energy/` (electricity and gas use estimator from a list of appliances, and a meter-reading log analyser; flag abnormal bills).
 - `docs/`: playbooks (generated index in `docs/INDEX.md`); `docs/COST_LADDER.md` lists what is left to extract.
 - `presets.example/`: invented example presets. Real presets live in git-ignored `presets/`.
 
@@ -44,6 +44,7 @@ python3 tools/check_docs.py              # front-matter, dates, sources, stale p
 python3 tools/check_docs.py --index      # also regenerates docs/INDEX.md
 python3 tools/arca/test_arca.py          # tax tools self-test (synthetic data)
 python3 tools/energy/test_energy.py      # energy estimator self-test (synthetic data)
+python3 tools/test_buscar.py             # guide search self-test (synthetic pages)
 python3 router/router_selftest.py        # router unit checks
 tools/privacy_scan.sh --tree             # secrets and private strings in tracked files
 ```

@@ -1,0 +1,58 @@
+# Typical appliance ratings for tools/energy/estimate.py. Read 2026-11-26.
+# rate: W for electricity (kind=elec), m3/h of natural gas for kind=gas (kcal/h / 9300).
+# duty: share of the time the rated power is drawn while "on" (fridges cycle).
+# hours_per_day: OUR default for one household; no official source gives hours. The person's own hours override it.
+# Sources:
+#   ENRE = ENRE/ENReGE "Consumo basico de electrodomesticos" (W and Wh per hour of use; duty = Wh/W)
+#          https://www.argentina.gob.ar/enre/uso-eficiente-y-seguro/consumo-basico-electrodomesticos
+#   GIL  = S. Gil (UNSAM), 2018, gas use in homes (pilot ~0.5 m3/day, storage heater standby ~0.75 m3/day, cooking 0.31 m3/day)
+#          https://cyt.rec.uba.ar/wp-content/uploads/2-Salvador-Gil-UNSAM.pdf
+#   ENARGAS = ENARGAS bill estimator defaults (heater 2500-5000 kcal/h, 6-8 h/day)
+#          https://www.enargas.gob.ar/secciones/eficiencia-energetica/estimador-factura/estimador-factura.php
+#   9300 kcal/m3 = billing conversion, Metrogas Reglamento de Servicio 2023 art. 14(i.1)
+#   DERIVED = our arithmetic from the above, not verified
+# Aliases are runtime matching strings (Spanish and English), separated by |.
+key,kind,aliases,rate,hours_per_day,duty,notes,source
+fridge,elec,heladera|fridge|refrigerator,150,24,0.5,label kWh/year overrides,ENRE
+fridge_freezer,elec,heladera con freezer|heladera no frost|fridge freezer|no frost,200,24,0.45,,ENRE
+fridge_freezer_inverter,elec,heladera inverter|fridge inverter,200,24,0.175,,ENRE
+freezer,elec,freezer|congelador,250,24,0.45,,ENRE
+ac_2200,elec,aire|aire acondicionado|split|ac|air conditioner,1350,6,0.75,old on-off unit; a modern class A uses less,ENRE
+ac_2200_inverter,elec,aire inverter|split inverter|ac inverter,877.5,6,0.75,,ENRE
+ac_3500,elec,aire 3500|split 3500,2150,6,0.75,,ENRE
+ac_3500_inverter,elec,aire inverter 3500|split inverter 3500,1397.5,6,0.75,,ENRE
+ac_4500,elec,aire 4500|split 4500,2800,6,0.75,,ENRE
+ac_4500_inverter,elec,aire inverter 4500|split inverter 4500,1820,6,0.75,,ENRE
+electric_water_heater,elec,termotanque electrico|electric water heater,1500,3,1,hours = heating time with thermostat,ENRE (hours ours)
+electric_oven,elec,horno electrico|electric oven,1500,0.5,0.5,,ENRE
+microwave,elec,microondas|microwave,800,0.25,0.8,,ENRE
+washer,elec,lavarropas|washing machine|washer,500,0.5,0.35,cold wash,ENRE
+washer_hot,elec,lavarropas agua caliente|hot wash,2500,0.5,0.35,heats its own water,ENRE
+dishwasher,elec,lavavajillas|lavaplatos|dishwasher,1500,1,0.75,,ENRE
+tv_led,elec,tv|tele|televisor|television|smart tv,90,5,1,32-50 inch LED,ENRE
+tv_tube,elec,tv vieja|tv de tubo|crt tv,175,5,1,,ENRE
+pc,elec,pc|computadora|cpu|desktop|servidor|server,200,8,1,CPU only; a gaming PC under load draws more,ENRE
+notebook,elec,notebook|laptop,22,8,1,,ENRE
+monitor,elec,monitor,22,8,1,19 inch LED,ENRE
+charger,elec,cargador|charger,5,3,1,,ENRE
+led_bulb,elec,led|lampara led|foco led|bulb led,9,5,1,,ENRE
+cfl_bulb,elec,bajo consumo|lampara bajo consumo|cfl,15,5,1,,ENRE
+halogen,elec,halogena|dicroica|halogen,60,5,1,,ENRE
+tube,elec,tubo|fluorescente|tubo fluorescente,36,5,1,,ENRE
+electric_heater,elec,estufa electrica|estufa de cuarzo|estufa|radiador|radiador de aceite|heater,1500,3,1,thermostat cycles not counted,ENRE
+fan_heater,elec,caloventor|fan heater,1500,2,1,,ENRE
+convector,elec,vitroconvector|convector,2000,3,1,,ENRE
+kettle,elec,pava electrica|pava|kettle,2000,0.15,1,,ENRE
+iron,elec,plancha|iron,1500,0.15,0.5,,ENRE
+hair_dryer,elec,secador|secador de pelo|hair dryer,2000,0.1,1,,ENRE
+water_pump,elec,bomba de agua|bomba|water pump,380,1,1,half HP; 3/4 HP is 570 W,ENRE
+ceiling_fan,elec,ventilador de techo|ceiling fan,60,6,1,,ENRE
+fan,elec,ventilador|ventilador de pie|fan,90,6,1,,ENRE
+toaster,elec,tostadora|toaster,950,0.1,1,,ENRE
+coffee_maker,elec,cafetera|coffee maker,900,0.2,1,,ENRE
+dryer,elec,secarropas|dryer,950,0.5,1,heat dryer; spin dryer is 380 W,ENRE
+gas_water_heater_use,gas,calefon|calefón|water heater,1.7,0.25,1,a shower of 10 min ~0.28 m3; add 'piloto' if it has a standing pilot,DERIVED from GIL
+gas_pilot,gas,piloto|piloto calefon|piloto del calefon|pilot|pilot light,0.0208,24,1,~0.5 m3/day = ~15 m3/month,GIL
+gas_storage_heater,gas,termotanque|termotanque a gas|storage water heater,0.04,24,1,standby ~0.75 m3/day + one person's use ~0.2 m3/day,GIL + DERIVED
+gas_cooking,gas,cocina|hornalla|hornallas|stove|cooking,0.31,1,1,one 'hour' = an average household's day of cooking (0.31 m3/day); say 30min for little cooking,GIL
+gas_heater,gas,estufa|calefactor|tiro balanceado|estufa tb|heater,0.3226,6,1,3000 kcal/h; give the nameplate kcal,ENARGAS

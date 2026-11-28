@@ -31,6 +31,28 @@ Line syntax (Spanish or English): an optional count, a name from `appliances.csv
 4. **Change one thing per week** and keep the weekly log, so each saving is measured, not guessed.
 5. **Several homes on one property:** first find which meter is yours (the number on the bill, or switch on a kettle and see which meter speeds up).
 
+## Measuring one machine at a time, and finding a leak
+
+What a device really draws, without any tool but the meter and a phone, so a saving is measured and not guessed (computers that sleep,
+servers, a fridge, anything always on). Shut computers down cleanly before cutting their power; an hour off does a closed fridge no harm.
+
+1. **The quick reading (a minute, not an hour).** Every meter states its constant on its plate: a disc meter in turns per kWh
+   (`rev/kWh`, e.g. 600), an electronic one in LED blinks per kWh (`imp/kWh`, e.g. 1000). Time some turns or blinks with a phone:
+   **watts = 3,600,000 / (constant x seconds per turn or blink)**. 600 rev/kWh and one turn in 60 s = 100 W; 1000 imp/kWh and one blink
+   every 36 s = 100 W. Time several turns for a small load: the error is in the start and stop, not in the meter.
+2. **Everything off: the leak test.** Switch off every circuit at the panel (or unplug everything) and watch for 5 to 10 minutes: the disc
+   must stand still, the LED must stop blinking. If it moves, something still draws: switch the circuits back on one at a time to find
+   which, then the devices on that circuit. A reading with everything unplugged, or a residual-current breaker that trips, is a fault in
+   the wiring, not a device: call an electrician (the electrical-work guide of bridgeai, `aibridge/electricidad/troubleshooting-common-cases.md`,
+   covers how a qualified person diagnoses it). Stop there; do not open the meter or the panel yourself.
+3. **One machine alone.** Only that machine on, everything else as in step 2. Read it in each of its states: asleep, awake and idle,
+   working. The quick reading of step 1 for each, then **about an hour** on the meter's tenths with exact times for the one you will base
+   savings on (log it with `meter_log.py`, tag each interval with the machine and its state). Then the next machine.
+4. **The saving.** Hours asleep x (watts awake - watts asleep) / 1000 = kWh saved. Hours asleep come from the machine itself (a server's
+   own logs, an assistant that sleeps it); the watts from steps 1-3. Nothing is assumed from a table once it is measured.
+5. **Cross-check with the bill.** The base load (everything that stays on) x 24 x days should be well under the billed kWh; if it is near,
+   the base load is the place to save, and a band limit (`docs/UTILITIES_AR.md` s.2) may be close.
+
 ## Privacy
 
 A person's appliance list and meter log are personal: keep them under `private/` (git-ignored), never in this folder.

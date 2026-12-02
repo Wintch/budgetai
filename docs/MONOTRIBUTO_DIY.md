@@ -6,7 +6,8 @@ country: AR
 region: ""
 language: en
 topics: [monotributo, tax, arca]
-sources: []
+sources:
+  - {name: "BCRA public API, exchange statistics: USD quotes by date", url: "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/USD", kind: official, read_on: 2026-12-02}
 as_of: 2026-10-20
 expires: 2027-04-18
 status: draft
@@ -31,6 +32,27 @@ Applies to the simplified tax regime for small independent workers in Argentina 
 | Periodic sworn declarations | the unified scheme is reported to **remove** the periodic provincial declaration; the national regime has none for the monotributista. **Exception: if you are registered in provincial gross-income tax under the Convenio Multilateral (typical when clients are in other provinces), a monthly return (form CM03, SIFERE Web) and an annual one (CM05) are due, and the provincial tax is not folded into the quota** | | read your registration certificate: it lists the provincial taxes and jurisdictions; check with the agency if you have other registered taxes or a municipal fee |
 
 That is **one payment a month, an invoice per sale, and two checks a year**, all doable online with a fiscal key of level 3. An accountant is **not obligatory** in the regime; one source says it is recommended when you might have to move to the general regime.
+
+## 1b. Issuing one type C invoice yourself in "Comprobantes en linea" (screen by screen)
+
+Written 2026-12-02 from a real invoice issued by a person guided step by step, screens read as they appeared (service version 5.2.0). The person clicked; nobody else held the fiscal key. The rules behind each field (receiver's IVA condition, final-consumer identification, the date window) are in `docs/ARCA_RULES_MAP.md` section on invoicing.
+
+1. **Enter**: the agency's site, "Ingresar con Clave Fiscal", then "Comprobantes en linea" under the services list (type it in the search box if it is not listed), then choose yourself as the person represented.
+2. **"Generar Comprobantes"**: choose the point of sale and **Factura C**.
+3. **Step 1 of 4, issue data**: invoice date (today; do not backdate), concept **Servicios** (for services the screen then asks for the **period invoiced**, from and to, and the **payment due date**), and the registered activity if a list appears. Leave **"Moneda Extranjera" unticked** for a peso invoice. "Referencia comercial" is optional.
+4. **Step 2 of 4, receiver**: IVA condition first (for a private person, usually **Consumidor Final**), then document type and number; with a tax id the name fills in from the agency's registry. Then the address and the **sale condition** (cash, transfer, and so on).
+   - **Repeat client: copy these fields from the client's previous invoice PDF**, then compare name and address field by field before going on.
+   - **Email**: leave it empty if you will send the invoice yourself. A filled address is reported to receive the invoice from the agency on confirmation (not verified), which can arrive before your own e-mail with the explanation.
+   - Less data: for a final consumer below the identification threshold the buyer's ID may be omitted (see the rules map); ask for it only if the amount or the buyer's need requires it.
+5. **Step 3 of 4, lines**: description, quantity, unit (**unidades** for a service), unit price **without thousands separators**, discount 0. Leave "Otros tributos" empty on a type C. Check that subtotal and total show the amount you expect. A long description may be cut or wrapped on the PDF; the period invoiced already appears in the header, so the line can be short.
+6. **Step 4 of 4, summary**: read every line (issuer point of sale, period, due date, receiver, sale condition, total). **Confirming is final**: a mistake is undone only with a credit note. Have someone check the summary if you are unsure.
+7. **After confirming**: print to PDF. The PDF carries the number and the **CAE** (authorisation code) with a "CAE expiry" date, which is **not** the payment due date. Keep the PDF, log number, date, amount and CAE in your own records the same day (they feed the category check and, under the Convenio Multilateral, the monthly CM03 of the month of the invoice).
+
+**Work priced in dollars, invoiced in pesos to a local client**: agree the rate with the client in writing ("official rate of the invoice day" is a common choice), take it from a public source, and write the dollar amount and the rate in the description or in the cover e-mail, so the peso figure can be checked. The central bank publishes its daily quotes through a public API with no key or personal data (`/estadisticascambiarias/v1.0/Cotizaciones/USD?fechadesde=...&fechahasta=...`). **Which official rate to use is not settled** (see section 3b and the rules map).
+
+**A client asks to split one job into two invoices** (often to pay in two moments): fine, as long as each invoice is issued **on the day it is issued**, never backdated, and the two add up to the work done. Both can show the same period invoiced. A later invoice converts at the rate of its own day if the agreement is in dollars; say so in the e-mail. Note which invoice is still pending and set a reminder (for example on the due date of the first one) to ask the client. The split does not change the category total; the month each invoice is issued decides which recategorisation window and which monthly provincial return it falls in.
+
+**The cover e-mail**: when the client tracks work in a ticket board, list the tickets each invoice covers (with links) and the work done without a ticket, and state what is still open, so the invoice can be matched to the work without a call.
 
 ## 2. Amounts (examples only; verify the current table on the agency's site)
 
@@ -80,4 +102,4 @@ Written 2026-11-19 from a real request; **not read on the official pages**.
 
 ## 7. Not verified
 
-Current amounts and caps; whether recategorisation is mandatory for all or only for those who exceed; whether the provincial scheme is mandatory for every monotributista in the province; the other parameters of a category; the payment-plan terms; what the current-account page prints and under which menu; whether a municipal fee applies to a person who works from home.
+Current amounts and caps; whether recategorisation is mandatory for all or only for those who exceed; whether the provincial scheme is mandatory for every monotributista in the province; the other parameters of a category; the payment-plan terms; what the current-account page prints and under which menu; whether a municipal fee applies to a person who works from home. Section 1b (invoice screens, seen 2026-12-02): whether a filled receiver e-mail makes the agency send the invoice; which official rate (the bank seller rate, the central bank reference rate) the BCRA quotes endpoint returns and which one a peso invoice for dollar-priced work should use; whether the long description is stored whole when the PDF cuts it.

@@ -11,15 +11,13 @@ This repository is a toolkit and a library of personal-finance playbooks, Argent
 
 ## Layout
 
-- `router/router.py` (+ `router_selftest.py`, `router_smoke.py`): OpenAI-compatible proxy; the home model answers first, the cloud only on explicit consent, images included.
-- `providers.py`: providers, keys and the preference order (free tiers first).
 - `tools/`: `buscar.py` (the one or two guide sections that answer a question, instead of a whole page; `test_buscar.py`), `privacy_scan.sh` (+ `private_pattern.sh`), `check_docs.py`, `sepa_probe.py` and `sepa_ingest.py` (official daily supermarket-price data into a small local SQLite; the data itself is never committed), `arca/` (monotributo category calculator, due-date calendar, self-tests), `energy/` (electricity and gas use estimator from a list of appliances, and a meter-reading log analyser; flag abnormal bills).
-- `docs/`: playbooks (generated index in `docs/INDEX.md`); `docs/COST_LADDER.md` lists what is left to extract.
+- `docs/`: playbooks (generated index in `docs/INDEX.md`). The AI router and its providers live in the `bridgeai` repository, not here.
 - `presets.example/`: invented example presets. Real presets live in git-ignored `presets/`.
 
 ## Rules (follow them exactly)
 
-- **English only in the repo**: docs, comments, commit messages, code identifiers. User-facing text is produced in the user's language at answer time (a few router messages are Spanish on purpose, as runtime strings).
+- **English only in the repo**: docs, comments, commit messages, code identifiers. User-facing text is produced in the user's language at answer time.
 - **No personal data in git**: no names, tax ids, addresses, phone numbers, emails, plates, account or invoice numbers, amounts of a real person's life, chat exports, keys or passwords. Personal material lives in `private/` and `presets/`, both git-ignored. Worked examples use invented data.
 - **Never reproduce a secret** found in something the user shares (passwords, fiscal keys, tokens). Redact local copies and tell the user to rotate it.
 - **Every fact carries a source and a date.** Volatile numbers (taxes, caps, fees, prices) are stored with where to look them up. Mark anything not read from an official page as not verified, in the page and in the front-matter `not_verified` list.
@@ -45,7 +43,6 @@ python3 tools/check_docs.py --index      # also regenerates docs/INDEX.md
 python3 tools/arca/test_arca.py          # tax tools self-test (synthetic data)
 python3 tools/energy/test_energy.py      # energy estimator self-test (synthetic data)
 python3 tools/test_buscar.py             # guide search self-test (synthetic pages)
-python3 router/router_selftest.py        # router unit checks
 tools/privacy_scan.sh --tree             # secrets and private strings in tracked files
 ```
 

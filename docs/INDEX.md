@@ -13,7 +13,7 @@ Every page carries `as_of`, `expires` and `status`: a page past `expires` is sta
 | [CANCEL_GUIDE.md](CANCEL_GUIDE.md) | Cancelling a paid AI subscription (Claude Pro) without paying one more cycle | person | cancel, subscriptions, consumer-rights | draft | 2026-10-19 | 2027-04-17 |
 | [CASH_CRUNCH_PLAYBOOK.md](CASH_CRUNCH_PLAYBOOK.md) | Cash-crunch playbook (general) | person | cash-crunch, debt, utilities, priorities | draft | 2026-10-20 | 2027-04-18 |
 | [CONVENIO_MULTILATERAL.md](CONVENIO_MULTILATERAL.md) | Convenio Multilateral gross-income returns for a small independent worker | person | convenio-multilateral, ingresos-brutos, sifere, cm03, cm05, monotributo | draft | 2026-11-18 | 2027-02-02 |
-| [COST_LADDER.md](COST_LADDER.md) | The cost ladder, and what is left to extract | helper | cost, architecture, ai-spend | draft | 2026-10-19 | 2027-04-17 |
+| [COST_LADDER.md](COST_LADDER.md) | The cost ladder: spend as little as possible on AI | helper | cost, architecture, ai-spend | draft | 2026-12-14 | 2027-06-12 |
 | [DATA_ARCHITECTURE.md](DATA_ARCHITECTURE.md) | Data architecture for the price planner: start small, grow by triggers (general) | helper | data, architecture, privacy | draft | 2026-10-20 | 2027-04-18 |
 | [FUNDING_LINKS.md](FUNDING_LINKS.md) | Funding button for a GitHub account: setup, platforms and Argentine tax notes (general) | helper | funding, donations | draft | 2026-11-03 | 2027-02-03 |
 | [GOV_LOOKUPS.md](GOV_LOOKUPS.md) | Government lookups in Argentina: tax (ARCA) and a pointer to the traffic-fines guide (general) | person | government, tax, arca, lookups | draft | 2026-10-19 | 2027-04-17 |
@@ -21,7 +21,7 @@ Every page carries `as_of`, `expires` and `status`: a page past `expires` is sta
 | [INTEGRATIONS_AR.md](INTEGRATIONS_AR.md) | What can be integrated in Argentina (payments, prices, accounts, indices) for a personal-finance bot | helper | integrations, apis, payments, prices, indices, bot | draft | 2026-11-02 | 2027-02-02 |
 | [LOYALTY_PROGRAMS.md](LOYALTY_PROGRAMS.md) | Supermarket loyalty programs: what they are, what they cost in data, whether they pay (general) | person | loyalty, groceries, discounts | draft | 2026-10-20 | 2027-04-18 |
 | [MI_ARGENTINA.md](MI_ARGENTINA.md) | Mi Argentina: what it gives, what personal data it asks, and how to get the same with less | person | mi-argentina, identity, personal-data, subsidies, anses, documents, privacy | draft | 2026-11-27 | 2027-05-27 |
-| [MONOTRIBUTO_DIY.md](MONOTRIBUTO_DIY.md) | Monotributo without paying for routine accounting: what must be done, when (general) | person | monotributo, tax, arca | draft | 2026-10-20 | 2027-04-18 |
+| [MONOTRIBUTO_DIY.md](MONOTRIBUTO_DIY.md) | Monotributo without paying for routine accounting: what must be done, when (general) | person | monotributo, tax, arca | draft | 2026-12-21 | 2027-04-18 |
 | [MONOTRIBUTO_SELF_AUDIT.md](MONOTRIBUTO_SELF_AUDIT.md) | Self-audit of a monotributo standing in one evening (read-only) | person | monotributo, arca, category, recategorisation, current-account, convenio-multilateral, accountant-handover | draft | 2026-11-02 | 2027-02-02 |
 | [PORTALS.md](PORTALS.md) | Portal map: where things are done online, and what can be automated (general) | helper | portals, apis, indices | draft | 2026-10-20 | 2027-04-18 |
 | [PRIOR_ART.md](PRIOR_ART.md) | Prior art: are we reinventing the wheel? (general) | helper | prior-art, research | draft | 2026-10-20 | 2027-04-18 |

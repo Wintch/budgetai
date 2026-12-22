@@ -86,7 +86,7 @@ Tariff from 2026-11-01 (ENReGE Res. 886/2026, Edenor, before taxes; read from th
 ## 3. Gas (Naturgy BAN, residential)
 
 **Category** by annual m3 (current bill plus the 5 before): R1 0-500; R2 1° 501-650, 2° 651-800, 3° 801-1000; R3 1° 1001-1250 up to R3 4° 1801-3000; R4 over 3000.
-**Billing:** the meter is read every 2 months; each month gets a bill ("1 de 2", "2 de 2") with half the m3 (Reglamento art. 14; 2019 text).
+**Billing:** the meter is read every 2 months; each month gets a bill ("1 de 2", "2 de 2") with half the m3 (Reglamento art. 14; 2019 text). So compare the half with your monthly use, not the two-month total: one bill printed both, consumption at 9300 kcal/m3 and consumption to bill, the second being half of the first (one bill seen, 2026-12).
 
 Tariff from 2026-11-01 (ENREGE Res. 855/2026, subzone Buenos Aires Norte, without subsidy, before taxes; read from the official annex): fixed R1 3,826.95; R2 1° 8,540.47; R3 1° 16,340.73 $/month; **316.27 $/m3** for R1 to R3 (R4 415.16).
 The gas price inside it (PAU 212.15 $/m3) is the part the subsidy discounts (assistant's reading; not verified). Since 2026 there is one annual gas price: winter bills are higher because of volume, not price.

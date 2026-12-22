@@ -8,13 +8,13 @@ A collection of **how things are done**: practical playbooks and small offline t
 
 ## Integration side: a module for any personal assistant
 
-budgetai is meant to be **added to a personal assistant as a module**, whichever assistant that is. In that picture this repo is the **knowledge base and the skills**, not a set of loose scripts: the playbooks are what the assistant reads and quotes (each page with its sources, dates and what is unverified), the tools are what a skill calls so that a number comes from a script and not from the model, and the router and `providers.py` are the cost side between the assistant and the models. The skill layout follows the open Agent Skills format (`docs/STANDARDS.md` section 6), so it is not tied to one product.
+budgetai is meant to be **added to a personal assistant as a module**, whichever assistant that is. In that picture this repo is the **knowledge base and the skills**, not a set of loose scripts: the playbooks are what the assistant reads and quotes (each page with its sources, dates and what is unverified), and the tools are what a skill calls so that a number comes from a script and not from the model. The skill layout follows the open Agent Skills format (`docs/STANDARDS.md` section 6), so it is not tied to one product.
 
 **Worked example:** [`bridgeai`](https://github.com/Wintch/bridgeai), which deploys one private Hermes Agent per person. If you want to integrate it with another assistant, you are welcome to: the code is MIT, the page text CC-BY-4.0 (see Licence below), so use it.
 
 It also **runs standalone**: read the pages, run the checks and the offline tools with no assistant and no model. Nothing here needs an assistant; an assistant just makes it conversational.
 
-The router also exists in bridgeai (`aibridge/router.py`, the live one). This copy **has diverged** and has not been reconciled; treat bridgeai's as the deployed one.
+The AI-cost side (the router that tries a home model first and asks before using the cloud, the providers and their order) lives only in [`bridgeai`](https://github.com/Wintch/bridgeai).
 
 ## Where to start
 
@@ -32,11 +32,10 @@ The router also exists in bridgeai (`aibridge/router.py`, the live one). This co
 | `tools/sepa_*.py` | read the official daily supermarket-price file into a small local database; the data itself is never committed |
 | `tools/check_docs.py` | checks every playbook's front-matter, dates and sources; regenerates `docs/INDEX.md` |
 | `tools/privacy_scan.sh` | blocks secrets, personal strings and anything under `private/` or `presets/` from being committed (runs as a git hook) |
-| `router/router.py`, `providers.py` | the AI-cost side, for an assistant that answers from the playbooks: an OpenAI-compatible proxy that tries a home model first and goes to the cloud only on consent (free tiers in order, images included) |
 | `presets.example/` | invented example presets; real ones live in the git-ignored `presets/` |
 | `AGENTS.md` | rules for AI assistants and contributors, including how commits credit the AIs that helped |
 
-The cost ladder behind the AI side (home model, idle sleep, free tiers with consent, never pay for a probe, know what is left) is in `docs/COST_LADDER.md`, with what is still to build.
+The cost ladder behind the AI side (home model, idle sleep, free tiers with consent, never pay for a probe, know what is left) is described in `docs/COST_LADDER.md`.
 
 ## Run the checks
 
@@ -44,8 +43,7 @@ The cost ladder behind the AI side (home model, idle sleep, free tiers with cons
 python3 tools/check_docs.py
 python3 tools/arca/test_arca.py
 python3 tools/energy/test_energy.py
-python3 router/router_selftest.py
-ROUTER_DIR=router python3 router/router_smoke.py
+python3 tools/test_buscar.py
 ```
 
 ## Privacy rule
@@ -54,6 +52,6 @@ No personal data in this repo: no names, tax ids, addresses, phone numbers, chat
 
 ## Status
 
-Early and in motion. Pages are drafts with their gaps listed; the tools are small and stdlib-only; the router's paths are overridable by environment variables and some defaults still reflect the setup it was first written for. Contributions that add a source, correct a rule or flag a stale page are welcome: read `AGENTS.md` first.
+Early and in motion. Pages are drafts with their gaps listed; the tools are small and stdlib-only. Contributions that add a source, correct a rule or flag a stale page are welcome: read `AGENTS.md` first.
 
 Licence: MIT for the code (`LICENSE`); the text of the pages is CC-BY-4.0 (see each page's front-matter).

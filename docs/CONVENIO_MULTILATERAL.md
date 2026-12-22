@@ -95,6 +95,12 @@ Observed on 2026-11-18 by a user filing a late zero-income month, screen by scre
 
 Order that worked: create (copy) -> signer data -> activities per jurisdiction -> previous balances -> deductions and "Incluir deducciones en DJ" -> final totals -> close -> present.
 
+**A month with income (observed on 2026-12-17, one user, start-of-activity regime; screen labels, not a manual).** The copy arrives with the income at zero. Three places need the amount, and the close fails until they agree:
+1. *Per jurisdiction, "Actividades por Jurisdiccion"*: edit the activity row and enter the taxable base; the instalment tax is computed from the rate. Then enter the same amount under "Ingresos Gravados" in the totals box below the table and save.
+2. *Country level, "Datos de Actividades"*: the activity row has three amount columns (Article 2, special regimes, Article 14). Enter the amount in the column of the article the jurisdiction row uses (here Article 14; this choice is an inference, the validation only compares sums). "Datos de Facturacion" shows these amounts read-only, so typing there is impossible and the field "Ingresos No Gravados" must stay at zero for taxable income.
+3. *"Incluir deducciones en DJ"* applies withholdings, perceptions and bank collections of the period; after it, the totals show the previous balance and the deductions under "values that subtract", and a surplus becomes a balance in favour carried to the next month.
+If "Finalizar DDJJ" shows a failure comparing country-level taxable amounts with the sum over jurisdictions, step 2 is missing. The return stays a draft until the close succeeds. A return with nothing to pay needs no payment slip; the state goes through `3 - PENDIENTE DE PRESENTACION ARCA` to `4 - PRESENTADA` within minutes.
+
 ## 5. Automation status
 
 No API and no open-source filer found for SIFERE Web (2026-11-02, US-only search, so absence is not proof). A commercial helper builds import spreadsheets for the annual return. Sensible routes: remind monthly (`tools/arca/due_calendar.py` adds a reminder on the 10th), compute the draft locally from the invoice list, file by hand.

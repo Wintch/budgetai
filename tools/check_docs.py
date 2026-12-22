@@ -5,7 +5,7 @@
   python3 tools/check_docs.py --index    also (re)write docs/INDEX.md from the front-matter
   python3 tools/check_docs.py --today 2027-03-01   pretend today is that date (stale check)
 
-Errors: missing or invalid front-matter, bad dates, expires <= as_of, duplicate ids.
+Errors: missing or invalid front-matter, bad dates, expires <= as_of, duplicate ids, a pointer to a missing "Not verified" section.
 Warnings: past `expires` (stale), no source with a `read_on` date, no official source, likely non-English text.
 Personal data is NOT checked here: that is tools/privacy_scan.sh.
 """
@@ -79,6 +79,8 @@ def check(path, today):
         errors.append("expires must be later than as_of")
     if "expires" in dates and dates["expires"] < today:
         warnings.append(f"STALE: expired {dates['expires']}")
+    if any("Not verified section" in v for v in meta.get("not_verified", [])) and not re.search(r"(?im)^##+ .*not verified", body):
+        errors.append("`not_verified` points to a \"Not verified\" section the page does not have")
     sources = meta.get("sources", [])
     if not sources:
         warnings.append("no sources listed")

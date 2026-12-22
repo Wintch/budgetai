@@ -6,8 +6,7 @@ country: ""
 region: ""
 language: en
 topics: [standards, format, checks]
-sources:
-  - {name: "", url: "https://", kind: unclassified}
+sources: []
 as_of: 2026-10-20
 expires: 2027-04-18
 status: draft
@@ -108,4 +107,9 @@ Use the open Agent Skills layout, which Hermes reads: a folder per skill with a 
 
 ## 8. Status
 
-Nothing in section 7 is built yet. First step: add the front-matter to the existing playbooks and write the small checker.
+Built: `tools/check_docs.py` (front-matter, dates, stale pages, sources as warnings, and the "Not verified" section a page points to) and `tools/privacy_scan.sh`. Not built: the link check and the directory, price and skill checks.
+
+## 9. Not verified
+
+- The agent-skills details (s.6) come from a search summary; check them against the live specification.
+- The Open Referral HSDS shape and licence (s.3) were not checked against its current version.

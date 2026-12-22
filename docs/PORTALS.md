@@ -70,3 +70,10 @@ Rule that comes first: **never use a browser, log in or enter a person's data wi
 - Never store credentials, fiscal keys or ID numbers in the repo; scripts take them at run time from the owner.
 - Run on the user's own machine; nothing about a person leaves it.
 - A browser is used only when the owner asks, for that task; otherwise T3 means "here is the link and the steps".
+
+## Not verified
+
+- No portal was tested against a real account.
+- What the map marks as "verify", "not mapped yet", "address unstable" or "not confirmed".
+- Terms of use and rate limits of the public pages and catalogues.
+- What the marketplace for home trades says about itself (price, checks on tradespeople).

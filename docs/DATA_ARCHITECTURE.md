@@ -80,3 +80,10 @@ Rules at every stage: the shared service holds **public data only**; user data s
 ## 7. Open items
 
 Measure the daily change rate (needs two or three daily files); define the starter basket; decide how a user's area is chosen (a postal code list or a radius around coordinates); write the attribution line for the open-data licence; a nightly job and a freshness check (`STANDARDS.md` s.7).
+
+## Not verified
+
+- The test is one area and one day; sizes and load time will differ elsewhere.
+- How much prices change from day to day, and therefore what delta storage saves.
+- The user counts that would trigger each growth stage, hosting costs and free-tier terms.
+- The attribution wording the open-data licence asks for.

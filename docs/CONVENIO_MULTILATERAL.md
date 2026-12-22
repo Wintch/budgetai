@@ -14,7 +14,7 @@ sources:
   - {name: "Contadores en Red: ARBA fine art. 60 sixth paragraph, amounts of 2016 (old)", url: "https://contadoresenred.com/pagar-la-multas-falta-presentacion-arba/", kind: secondary, read_on: 2026-11-18}
   - {name: "Boletin Oficial, RG (CA) 20/2025 (art. 2: CM05 fiscal 2025 on 2026-06-30; the due-date annex is only in the web edition)", url: "https://www.boletinoficial.gob.ar/detalleAviso/primera/336074/20251212", kind: official, read_on: 2026-11-18}
   - {name: "Search summary: annual return CM05 for fiscal 2025 due 2026-06-30 (Comision Arbitral RG 20/2025), no extension found", url: "https://www.ca.gob.ar", kind: official, read_on: 2026-11-02}
-as_of: 2026-11-18
+as_of: 2026-12-17
 expires: 2027-02-02
 status: draft
 licence: CC-BY-4.0

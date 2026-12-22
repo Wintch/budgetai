@@ -150,3 +150,11 @@ For a cash crunch the point is only this: count the idle car's monthly cost in t
 - **Alternative: go all-electric.** One reported case (anecdotal) found it cheaper to give up gas and switch to electricity than to restore the connection. It is not free either: electric cooking and heating are expensive per unit of energy, and the **home wiring has to be measured** (cable section and breaker sized for the new load, ideally by a licensed electrician), otherwise it is a fire risk. Compare: the reconnection cost against the appliances, the electrician's work and the higher electricity bill (`s.9`, seasonality).
 - Not verified: the exact requirements, fees and steps vary by distributor and province; read them on the distributor's and the regulator's official pages (`PORTALS.md`) before relying on this section. The "cheaper to go electric" case is one anecdote, not a rule.
 - **A bill that never arrives is not a bill that is not due.** One gas distributor (read 2026-11-06, its e-bill conditions) offers a free e-mail bill: once the account holder enrols, the **paper bill stops** and the PDF link goes to the holder's e-mail from a no-reply sender (check spam and blocked senders). Terms say the holder can switch back at any time (paper returns from the next issue), the paper copy stays available at the distributor's service centres, and not receiving the e-mail does not cancel the enrolment. If you rent and the account is in the landlord's name, **ask the landlord whether the bill now goes to their e-mail** (a guess, not confirmed) and get the amount and payment code from the web office, the app or the service centre rather than waiting for paper.
+
+## Not verified
+
+- Late fees, evictions, payment plans and permits differ by place; none of the general rules here was read in a regulation.
+- When a utility or provider cuts after an unpaid bill (s.8) and what a gas reconnection requires and costs (s.17).
+- Retention and port offers (s.8) and the cheaper all-electric case (s.17): single reports, not rules.
+- Rent-for-work and inflation-adjustment points (s.14) and the currency-exchange notes (s.15): practical advice, not checked against the law.
+- The only source read is the gas e-bill conditions; the rest is method and observation.

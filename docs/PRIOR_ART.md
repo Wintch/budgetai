@@ -117,3 +117,10 @@ Audience; licence for playbooks (for example CC BY) and for directory data (CC B
 ## 9. Caveats from the critic
 
 "Not found" rests on limited searching; the benchmark evidence is English and US; some "official" pages are undated, so anything quoted to a person in crisis (hours, hotlines, deadlines) needs a date-read stamp; the energy-subsidy page was read inconsistently by two agents; self-reported results (Caddy, Signpost, MyFriendBen) are builders' claims.
+
+## Not verified
+
+- The pages were re-opened by a second agent, not by the author of this repo; several claims are press-only.
+- "Not found" rests on a limited, English-first search.
+- Licences, freshness and legal texts marked as unconfirmed or seen only in summaries; hotline status.
+- Costs of the staged path (s.5) and benchmark results reported by their own builders.

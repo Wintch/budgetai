@@ -12,7 +12,7 @@ expires: 2027-06-12
 status: draft
 licence: CC-BY-4.0
 verified_by: ""
-not_verified: ["see the Not verified section of the page"]
+not_verified: []
 ---
 
 # The cost ladder: spend as little as possible on AI

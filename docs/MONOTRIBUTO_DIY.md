@@ -120,12 +120,11 @@ Observed 2026-12-20 (three days after the reassignment of 6b): the monotributo p
 4. **Waiting is cheap.** A day or two late costs interest of a fraction of a percent: in the one case seen, about 0.18% of the quota for a payment two days late (calc, rate not verified). Compare that with the cash tied up by paying the full quota.
 5. On the next business day recheck the amount. If it is still stale, keep a screenshot of both screens (account with the reduced balance, payment screen with the full one; hide the tax id) and write to the agency through the service's own query channel. Ask for the electronic payment slip to be issued for the account balance.
 6. **Check the whole interest debt, not only the recent months.** The summary total of accessories can be larger than the sum of the rows shown, because the account lists only 12 periods by default. Set the period filter to the earliest period and read every row with a non-zero balance. In the case seen, a late payment a year earlier had left half of its interest unpaid, and it had been growing by capitalised interest since.
-7. Interest rate seen in that case: about 0.18% for a payment two days late (calc from two cases, not an official rate): a day or two of delay on a reduced quota costs a few pesos.
-8. Whether a payment slip can be generated for a specific debt from the current-account service, and whether the payment screen ever applies the credit by itself: **not verified**.
+7. A slip (VEP or QR) for the exact balance can be generated from the current-account service (6d, seen 2026-12-21). Whether the payment screen ever applies the credit by itself: **not verified**.
 
 ## 6d. Pay the exact balance from the current account (screen by screen)
 
-Seen 2026-12-21 by a person guided step by step, from pasted screens; **not read on the agency's pages**. Use it when the payment service shows a stale amount (6c): five days after the reassignment it still did. Button names may change.
+Seen 2026-12-21 by a person guided step by step, from pasted screens; **not read on the agency's pages**. Use it when the payment service shows a stale amount (6c): four days after the reassignment it still did. Button names may change.
 
 1. **Current-account service (CCMA)**, the debt recalculation block (screen label "Recalculo de deuda"): period from, period to (MM/YYYY) and calculation date (today). Start the period from at the oldest period with unpaid interest, not only the current month.
 2. The result shows **"Ultima deuda calculada"**: "Total Saldo Deudor", "Total Saldo Acreedor", and separate totals for "Obligacion Mensual" and "Accesorios" (interest). The movement list under it shows 12 periods by default ("Mostrar ... periodos"), so an old interest can be in the total and not in the rows.

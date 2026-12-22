@@ -39,3 +39,9 @@ Moved to the vehicles guide of the sibling repo bridgeai: `aibridge/vehiculos/fi
 ## 3. Rule for any browser lookup
 
 Do not open or drive someone's browser for a lookup without asking first, even a read-only one. A plate or id handed over in chat is not permission. Prefer web fetch or search; when a captcha or a login is needed, say so and let the owner do it.
+
+## Not verified
+
+- Nothing in s.1 was tested against a real account; no source with a read date is listed.
+- The web-service catalogue may have changed since 2026-10-19.
+- Cost and licence of the third-party library; the community projects were not evaluated.

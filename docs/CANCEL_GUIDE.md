@@ -66,3 +66,9 @@ If the page still says "auto renew", the cancellation did not register: repeat s
 - [ ] Billing page shows "will be canceled on <date>", no "auto renew"
 - [ ] Ledger updated
 - [ ] No charge on the next statement
+
+## Not verified
+
+- App-store purchases (Apple, Google Play): that they are cancelled in the store and not on the website.
+- Menu names and messages are from one web account on 2026-10-19; the vendor can change them.
+- The vendor's own terms (refunds, access until the end of the period) were not read; no source is listed.

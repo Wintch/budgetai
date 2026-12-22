@@ -127,11 +127,11 @@ Observed 2026-12-20 (three days after the reassignment of 6b): the monotributo p
 
 Seen 2026-12-21 by a person guided step by step, from pasted screens; **not read on the agency's pages**. Use it when the payment service shows a stale amount (6c): five days after the reassignment it still did. Button names may change.
 
-1. **Current-account service (CCMA)**, block **"Recálculo de deuda a fecha"**: "Período desde", "Período hasta" (MM/AAAA), "Fecha de cálculo" (today). Start "desde" at the oldest period with unpaid interest, not only the current month.
-2. The result shows **"Última deuda calculada"**: "Total Saldo Deudor", "Total Saldo Acreedor", and separate totals for "Obligación Mensual" and "Accesorios" (interest). The movement list under it shows 12 periods by default ("Mostrar ... períodos"), so an old interest can be in the total and not in the rows.
+1. **Current-account service (CCMA)**, the debt recalculation block (screen label "Recalculo de deuda"): period from, period to (MM/YYYY) and calculation date (today). Start the period from at the oldest period with unpaid interest, not only the current month.
+2. The result shows **"Ultima deuda calculada"**: "Total Saldo Deudor", "Total Saldo Acreedor", and separate totals for "Obligacion Mensual" and "Accesorios" (interest). The movement list under it shows 12 periods by default ("Mostrar ... periodos"), so an old interest can be in the total and not in the rows.
 3. Two buttons: **"Imprimir"** (prints the query, pays nothing) and **"Volante de pago"** (continue with this one).
 4. Two blocks, each with its own **"Seleccionar todos"**: "Monotributo - Obligaciones" (one line per tax code of the month: 020 tax, 021 pension, 024 health) and "Monotributo - Intereses" (one line per period, tax code and sub-concept: 051 late interest, 052 capitalised). Tick both and add the lines up against the total of step 2.
-5. Two buttons: **"Generar VEP o QR"** (pays the ticked lines: use this) and "Pago de obligación actual" (not tried; presumably the current quota, which may carry the stale amount).
+5. Two buttons: **"Generar VEP o QR"** (pays the ticked lines: use this) and "Pago de obligacion actual" (not tried; presumably the current quota, which may carry the stale amount).
 6. **"Elegí la entidad de pago"**: shows "Importe Total a pagar" and the number of rows selected. Check the total, choose the payment method.
 7. **"Enviaste el VEP a la entidad de pago"**: shows the VEP number, the amount and a **QR** to scan with a virtual wallet (the page links the list of enabled wallets). **Sending the VEP is not paying it**: scan and pay, then keep the receipt.
 8. The same screens have tabs "Pagos", "Gestión de VEP", "Consulta de VEP" and "Cálculo de intereses" (not explored).
